@@ -1,33 +1,301 @@
-請幫我建立或修改一個「客語拼音對照與歌曲創作靈感網頁」（輸出為單一完整的 `index.html` 檔案，內含 HTML、CSS 與 JavaScript，無需額外後端資料庫，可直接部署於 GitHub Pages 或 Render）。
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>客語拼音對照與歌曲創作靈感工作站</title>
+  <style>
+    :root {
+      --indigo: #1E3A5F;
+      --indigo-light: #2B5284;
+      --bg: #F9F8F6;
+      --card: #FFFFFF;
+      --text: #2C353D;
+      --muted: #64748B;
+      --accent: #D97706;
+      --border: #E2E8F0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+    body { background-color: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: linear-gradient(135deg, var(--indigo), var(--indigo-light)); color: #fff; padding: 2rem 1rem; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+    header h1 { font-size: 1.8rem; margin-bottom: 0.4rem; letter-spacing: 1px; }
+    header p { font-size: 0.95rem; opacity: 0.9; }
+    .container { max-width: 1050px; margin: 0 auto; padding: 1.5rem 1rem; }
+    .tabs { display: flex; gap: 0.8rem; justify-content: center; margin-bottom: 1.5rem; flex-wrap: wrap; }
+    .tab-btn { padding: 0.75rem 1.5rem; border: 2px solid var(--indigo); background: #fff; color: var(--indigo); border-radius: 30px; font-weight: bold; cursor: pointer; transition: 0.2s; font-size: 1rem; }
+    .tab-btn.active, .tab-btn:hover { background: var(--indigo); color: #fff; }
+    .section { display: none; }
+    .section.active { display: block; }
+    
+    /* 搜尋與篩選列 */
+    .controls { display: flex; gap: 0.8rem; margin-bottom: 1.5rem; flex-wrap: wrap; background: var(--card); padding: 1rem; border-radius: 12px; border: 1px solid var(--border); }
+    .controls input, .controls select { padding: 0.65rem 1rem; border: 1px solid var(--border); border-radius: 8px; font-size: 0.95rem; flex: 1; min-width: 200px; }
+    
+    /* 拼音卡片網格 */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; }
+    .word-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.2rem; box-shadow: 0 2px 6px rgba(0,0,0,0.03); transition: transform 0.2s; }
+    .word-card:hover { transform: translateY(-2px); border-color: var(--indigo); }
+    .word-header { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px dashed var(--border); padding-bottom: 0.6rem; margin-bottom: 0.8rem; }
+    .hakka-word { font-size: 1.4rem; font-weight: bold; color: var(--indigo); }
+    .category-tag { font-size: 0.75rem; background: #EEF2FF; color: var(--indigo); padding: 0.2rem 0.6rem; border-radius: 12px; }
+    .lang-row { font-size: 0.9rem; margin-bottom: 0.35rem; display: flex; justify-content: space-between; }
+    .lang-label { color: var(--muted); font-weight: 500; }
+    .copy-btn { margin-top: 0.8rem; width: 100%; padding: 0.5rem; background: #F1F5F9; border: 1px solid var(--border); border-radius: 6px; cursor: pointer; font-size: 0.85rem; color: var(--indigo); font-weight: bold; transition: 0.2s; }
+    .copy-btn:hover { background: var(--indigo); color: #fff; }
 
-請務必**完整符合**以下所有功能與設計規範：
+    /* 歌曲創作靈感區 */
+    .generator-box { background: var(--card); padding: 1.5rem; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 1.5rem; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-bottom: 1.2rem; }
+    .form-group label { display: block; font-size: 0.85rem; font-weight: bold; color: var(--indigo); margin-bottom: 0.4rem; }
+    .form-group select { width: 100%; padding: 0.65rem; border-radius: 8px; border: 1px solid var(--border); font-size: 0.95rem; }
+    .btn-group { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+    .primary-btn { flex: 2; padding: 0.8rem; background: var(--indigo); color: #fff; border: none; border-radius: 8px; font-size: 1rem; font-weight: bold; cursor: pointer; }
+    .random-btn { flex: 1; padding: 0.8rem; background: var(--accent); color: #fff; border: none; border-radius: 8px; font-size: 1rem; font-weight: bold; cursor: pointer; }
+    
+    .result-card { background: var(--card); padding: 1.5rem; border-radius: 12px; border-left: 5px solid var(--indigo); box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+    .result-block { margin-bottom: 1.2rem; }
+    .result-block h3 { font-size: 1.05rem; color: var(--indigo); margin-bottom: 0.5rem; }
+    .lyrics-box { background: #F8FAFC; padding: 1rem; border-radius: 8px; border: 1px solid var(--border); }
+    .lyric-line { margin-bottom: 0.7rem; }
+    .lyric-hakka { font-weight: bold; font-size: 1.05rem; color: #1E293B; }
+    .lyric-pinyin { font-size: 0.85rem; color: var(--indigo-light); font-family: monospace; }
+    .prompt-box { background: #1E293B; color: #F8FAFC; padding: 1rem; border-radius: 8px; font-family: monospace; font-size: 0.9rem; position: relative; }
+    .vocab-pills { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .pill { background: #FEF3C7; color: #92400E; padding: 0.3rem 0.75rem; border-radius: 20px; font-size: 0.85rem; font-weight: 500; }
+  </style>
+</head>
+<body>
 
-### 1. 介面設計與結構
-- **現代質感與客家文化意象**：採用清新的客家藍染深藍色系（#1E3A5F）搭配暖米白底色（#F9F8F6）與桐花白卡片設計，具備響應式設計（RWD），在電腦與手機上皆可流暢操作。
-- **清晰分頁／區塊導覽**：頁面頂部設有簡潔的標題與副標題，並提供兩個主要功能分頁（「🔍 客語／多國語拼音對照」與「🎵 客語歌曲創作靈感與 AI Prompt」），方便切換使用。
+<header>
+  <h1>🌸 客語拼音對照與歌曲創作靈感站</h1>
+  <p>四縣腔拼音多國語查詢 × 客語詞曲靈感與 AI 音樂 Prompt 生成器</p>
+</header>
 
-### 2. 功能一：客語拼音／多國語拼音對照查詢
-- **即時搜尋與篩選**：提供關鍵字搜尋框（支援輸入中文漢字、客語拼音、英文或日韓文搜尋）以及主題分類篩選（如：日常問候、情感表達、自然風景、飲食文化、生活感悟）。
-- **內建豐富常用詞庫（至少 20 筆以上）**：每筆資料需完整呈現以下對照欄位：
-  1. **華語（漢字）**（如：謝謝、你好、想念、山歌、故鄉、茶香、月光、勇敢等）
-  2. **客語拼音（四縣腔為主，標註聲調符號或調號）**
-  3. **客語漢字用字**（如：承蒙你、你好、想念、山歌、故鄉、茶芳、月光）
-  4. **華語拼音（漢語拼音）**
-  5. **英語（English）**
-  6. **日語（平假名／羅馬拼音）**（提升多國語對照豐富度）
-- **互動小功能**：每張詞彙卡片或表格列皆附有「📋 複製客語用字與拼音」按鈕，點擊後顯示「已複製」提示，方便創作者寫詞時直接取用。
+<div class="container">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('dict')">🔍 客語／多國語拼音對照</button>
+    <button class="tab-btn" onclick="switchTab('song')">🎵 客語歌曲創作靈感與 AI Prompt</button>
+  </div>
 
-### 3. 功能二：客語歌曲創作靈感與 AI 音樂生成 Prompt 產生器
-- **多維度靈感條件選擇器（亦可一鍵隨機生成）**：
-  - **歌曲主題**：如「思鄉與童年記憶」、「山城日常與慢活」、「青春迷惘與追夢」、「現代都會愛情」、「客家飲食與人情味」。
-  - **音樂曲風**：如「現代民謠 Folk」、「Lo-fi Hip-Hop  chill」、「輕快獨立流行 Indie Pop」、「傳統山歌融合電子 Fusion」、「抒情鋼琴 R&B」。
-  - **情緒氛圍**：如「溫暖療癒」、「懷舊感傷」、「陽光輕快」、「深夜微醺」。
-- **一鍵產生完整創作企劃（點擊「✨ 生成創作靈感」按鈕後動態更新）**：
-  1. **創作核心概念與故事背景**：一段約 80～120 字的靈感引導文案。
-  2. **客語歌詞段落示範（含客語漢字＋四縣腔拼音對照）**：產出 4～6 句具有押韻與意境的主歌（Verse）或副歌（Chorus）示範歌詞，並在每句下方附上客語拼音。
-  3. **AI 音樂生成 Prompt（支援 Suno AI / Udio 格式）**：自動組合對應曲風、樂器配置（如木吉他、月琴、二胡、Lo-fi 鼓點等）、人聲特質與情緒的**英文標籤式 Prompt**，並附有「📋 一鍵複製 AI 音樂 Prompt」按鈕。
-  4. **推薦詞彙包**：根據所選主題，自動列出 3～5 個適合填入該首歌的客語特色詞彙與拼音。
+  <!-- 功能一：拼音對照查詢 -->
+  <div id="dict" class="section active">
+    <div class="controls">
+      <input type="text" id="searchInput" placeholder="輸入華語、客語、拼音、英文或日文搜尋..." onkeyup="filterWords()">
+      <select id="categoryFilter" onchange="filterWords()">
+        <option value="all">所有主題分類</option>
+        <option value="日常問候">日常問候</option>
+        <option value="情感表達">情感表達</option>
+        <option value="自然風景">自然風景</option>
+        <option value="飲食文化">飲食文化</option>
+        <option value="生活感悟">生活感悟</option>
+      </select>
+    </div>
+    <div class="grid" id="wordGrid"></div>
+  </div>
 
-### 4. 程式碼品質要求
-- 請確保所有 JavaScript 邏輯完整無誤，內建資料充足且可直接離線運作，不要留下 `// TODO` 或省略任何陣列資料。
-- 請直接輸出完整的 `index.html` 程式碼，方便我直接複製貼上覆蓋 GitHub 檔案。
+  <!-- 功能二：歌曲創作靈感 -->
+  <div id="song" class="section">
+    <div class="generator-box">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>1. 選擇歌曲主題</label>
+          <select id="themeSelect">
+            <option value="思鄉與童年記憶">思鄉與童年記憶</option>
+            <option value="山城日常與慢活">山城日常與慢活</option>
+            <option value="青春迷惘與追夢">青春迷惘與追夢</option>
+            <option value="現代都會愛情">現代都會愛情</option>
+            <option value="客家飲食與人情味">客家飲食與人情味</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>2. 選擇音樂曲風</label>
+          <select id="genreSelect">
+            <option value="現代民謠 Folk">現代民謠 Folk</option>
+            <option value="Lo-fi Hip-Hop Chill">Lo-fi Hip-Hop Chill</option>
+            <option value="輕快獨立流行 Indie Pop">輕快獨立流行 Indie Pop</option>
+            <option value="傳統山歌融合電子 Fusion">傳統山歌融合電子 Fusion</option>
+            <option value="抒情鋼琴 R&B">抒情鋼琴 R&B</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>3. 選擇情緒氛圍</label>
+          <select id="moodSelect">
+            <option value="溫暖療癒">溫暖療癒</option>
+            <option value="懷舊感傷">懷舊感傷</option>
+            <option value="陽光輕快">陽光輕快</option>
+            <option value="深夜微醺">深夜微醺</option>
+          </select>
+        </div>
+      </div>
+      <div class="btn-group">
+        <button class="primary-btn" onclick="generateSongIdea()">✨ 生成創作靈感與 AI Prompt</button>
+        <button class="random-btn" onclick="randomizeAndGenerate()">🎲 隨機靈感</button>
+      </div>
+    </div>
+
+    <div class="result-card" id="songResult"></div>
+  </div>
+</div>
+
+<script>
+  const dictionary = [
+    { cat: "日常問候", zh: "謝謝", hakka: "承蒙你", hakkaPy: "siinˇ mungˇ ngiˇ", zhPy: "xiè xie", en: "Thank you", jp: "ありがとう (Arigatō)" },
+    { cat: "日常問候", zh: "你好", hakka: "你好", hakkaPy: "ngiˇ hoˋ", zhPy: "nǐ hǎo", en: "Hello", jp: "こんにちは (Konnichiwa)" },
+    { cat: "日常問候", zh: "早安", hakka: "恁早", hakkaPy: "anˋ zoˋ", zhPy: "zǎo ān", en: "Good morning", jp: "おはよう (Ohayō)" },
+    { cat: "日常問候", zh: "再見", hakka: "正來尞", hakkaPy: "zang loiˇ liau", zhPy: "zài jiàn", en: "See you again", jp: "またね (Matane)" },
+    { cat: "日常問候", zh: "沒關係", hakka: "無相干", hakkaPy: "moˇ siongˊ gonˊ", zhPy: "méi guān xi", en: "It's okay", jp: "だいじょうぶ (Daijōbu)" },
+    { cat: "情感表達", zh: "想念", hakka: "想念", hakkaPy: "siongˋ ngiam", zhPy: "xiǎng niàn", en: "Miss / Longing", jp: "恋しい (Koishii)" },
+    { cat: "情感表達", zh: "喜歡你", hakka: "中意你", hakkaPy: "zung i ngiˇ", zhPy: "xǐ huan nǐ", en: "Like you", jp: "好きです (Suki desu)" },
+    { cat: "情感表達", zh: "快樂", hakka: "歡喜", hakkaPy: "fonˊ hiˋ", zhPy: "kuài lè", en: "Happy / Joyful", jp: "うれしい (Ureshii)" },
+    { cat: "情感表達", zh: "心疼", hakka: "毋盼得", hakkaPy: "mˇ pan dedˋ", zhPy: "xīn téng", en: "Feel sorry for", jp: "かわいそう (Kawaisō)" },
+    { cat: "自然風景", zh: "月亮", hakka: "月光", hakkaPy: "ngied guongˊ", zhPy: "yuè liang", en: "Moonlight", jp: "月明かり (Tsukiakari)" },
+    { cat: "自然風景", zh: "油桐花", hakka: "油桐花", hakkaPy: "iuˇ tungˇ faˊ", zhPy: "yóu tóng huā", en: "Tung blossom", jp: "アブラギリのはな (Aburagiri)" },
+    { cat: "自然風景", zh: "山風", hakka: "山風", hakkaPy: "sanˊ fungˊ", zhPy: "shān fēng", en: "Mountain breeze", jp: "やまかぜ (Yamakaze)" },
+    { cat: "自然風景", zh: "下雨", hakka: "落水", hakkaPy: "log suiˋ", zhPy: "xià yǔ", en: "Raining", jp: "あめがふる (Ame ga furu)" },
+    { cat: "自然風景", zh: "星星", hakka: "星仔", hakkaPy: "senˊ eˋ", zhPy: "xīng xing", en: "Stars", jp: "ほし (Hoshi)" },
+    { cat: "飲食文化", zh: "茶香", hakka: "茶芳", hakkaPy: "caˇ fongˊ", zhPy: "chá xiāng", en: "Tea aroma", jp: "おちゃのかおり (Ocha no kaori)" },
+    { cat: "飲食文化", zh: "吃飯", hakka: "食飯", hakkaPy: "siid fan", zhPy: "chī fàn", en: "Eat a meal", jp: "ごはんをたべる (Gohan o taberu)" },
+    { cat: "飲食文化", zh: "好吃", hakka: "好食", hakkaPy: "hoˋ siid", zhPy: "hǎo chī", en: "Delicious", jp: "おいしい (Oishii)" },
+    { cat: "飲食文化", zh: "麻糬", hakka: "粢粑", hakkaPy: "qiˇ baˊ", zhPy: "má shǔ", en: "Hakka mochi", jp: "おもち (Omochi)" },
+請謹慎使用程式碼。
+{ cat: "生活感悟", zh: "故鄉", hakka: "故鄉", hakkaPy: "gu hiongˊ", zhPy: "gù xiāng", en: "Hometown", jp: "ふるさと (Furusato)" },
+{ cat: "生活感悟", zh: "努力打拚", hakka: "煞猛打拚", hakkaPy: "sadˋ mangˊ daˋ biang", zhPy: "nǔ lì dǎ pīn", en: "Work hard", jp: "がんばる (Ganbaru)" },
+{ cat: "生活感悟", zh: "聊天", hakka: "打嘴鼓", hakkaPy: "daˋ zoi guˋ", zhPy: "liáo tiān", en: "Chatting", jp: "おしゃべり (Oshaberi)" },
+{ cat: "生活感悟", zh: "慢慢來", hakka: "慢慢來", hakkaPy: "man man loiˇ", zhPy: "màn màn lái", en: "Take your time", jp: "ゆっくり (Yukkuri)" }
+];
+const songTemplates = {
+"思鄉與童年記憶": {
+concept: "以老屋禾埕的月光與阿婆泡的東方美人茶為起點，描寫離鄉遊子在深夜聽見風聲時，想起童年夏夜在樹下乘涼、聽大人打嘴鼓的純真時光。",
+lyrics: [
+{ hk: "夜風輕輕吹過老屋个禾埕", py: "ia fungˊ kiangˊ kiangˊ coiˊ go loˋ vugˋ ge voˇ tangˇ" },
+{ hk: "月光照在阿婆泡个一壺茶", py: "ngied guongˊ zeu coi aˊ poˇ pau ge idˋ fuˇ caˇ" },
+{ hk: "細人仔時節無愁無慮个笑聲", py: "se nginˇ eˋ siiˇ jiedˋ moˇ seuˇ moˇ li ge seu sangˊ" },
+{ hk: "係我行向遠方最溫暖个牽掛", py: "he ngaiˇ hangˇ hiong ienˋ fongˊ zui vunˊ nonˋ ge kienˊ gua" }
+],
+vocab: ["禾埕 (voˇ tangˇ)", "月光 (ngied guongˊ)", "細人仔 (se nginˇ eˋ)", "茶芳 (caˇ fongˊ)"],
+instruments: "acoustic guitar fingerpicking, warm erhu melody, soft ambient vinyl crackle"
+},
+"山城日常與慢活": {
+concept: "捕捉清晨山霧散開、五月雪油桐花飄落在石板路上的靜謐瞬間，鼓勵人們放下城市的匆忙腳步，在山城裡感受呼吸與自然的節奏。",
+lyrics: [
+{ hk: "山霧慢慢散開 天光日頭出來", py: "sanˊ vu man man san koiˊ tienˊ guongˊ ngidˋ teuˇ cudˋ loiˇ" },
+{ hk: "五月桐花落滿 靜靜个石板路", py: "ngˋ ngied tungˇ faˊ log manˊ qin qin ge sag banˋ lu" },
+{ hk: "莫急莫慌 坐下來食杯茶", py: "mog gibˋ mog fongˊ co ha loiˇ siid buiˊ caˇ" },
+{ hk: "聽山風唱歌 陪你慢慢行", py: "tangˊ sanˊ fungˊ cong goˊ poiˇ ngiˇ man man hangˇ" }
+],
+vocab: ["油桐花 (iuˇ tungˇ faˊ)", "山風 (sanˊ fungˊ)", "慢慢來 (man man loiˇ)", "天光 (tienˊ guongˊ)"],
+instruments: "warm Rhodes electric piano, gentle acoustic strumming, bird chirps, light percussion"
+},
+"青春迷惘與追夢": {
+concept: "結合客家「煞猛打拚」的韌性精神與現代年輕人面對未來的迷惘，即使離家在外遇到挫折，依然記得家鄉給予的勇氣，勇敢走出自己的路。",
+lyrics: [
+{ hk: "背起行囊離開 熟悉个山頭", py: "boi hiˋ hangˇ nongˇ liˇ koiˊ sug sidˋ ge sanˊ teuˇ" },
+{ hk: "城市个燈火閃爍 尋無方向", py: "sangˇ sii ge denˊ foˋ samˋ sagˋ qimˇ moˇ fongˊ hiong" },
+{ hk: "記得阿爸講過 愛煞猛打拚", py: "gi dedˋ aˊ baˊ gongˋ go oi sadˋ mangˊ daˋ biang" },
+{ hk: "就算落水過後 總會見著晴天", py: "qiu son log suiˋ go heu zungˋ voi gien doˋ qiangˇ tienˊ" }
+],
+vocab: ["煞猛打拚 (sadˋ mangˊ daˋ biang)", "落水 (log suiˋ)", "尋夢 (qimˇ mung)", "勇敢 (iungˋ gamˋ)"],
+instruments: "clean electric guitar arpeggios, driving bassline, steady indie drums, atmospheric synth pad"
+},
+"現代都會愛情": {
+concept: "將客語細膩含蓄的情感融入現代都市夜景中，描寫兩人在下班後的捷運站或咖啡廳相遇，用一句簡單的客語問候拉近彼此距離的浪漫。",
+lyrics: [
+{ hk: "暗晡夜个街路 燈火像星仔", py: "am buˊ ia ge gieˊ lu denˊ foˋ qiong senˊ eˋ" },
+{ hk: "你企在對面 笑到恁歡喜", py: "ngiˇ ki coi dui mien seu do anˋ fonˊ hiˋ" },
+{ hk: "心肝肚有千言萬語講毋出嘴", py: "simˊ gonˊ duˋ iuˊ qienˊ ngienˇ van ngiˊ gongˋ mˇ cudˋ zoi" },
+{ hk: "其實我當想講 我真中意你", py: "kiˇ siid ngaiˇ dongˊ siongˋ gongˋ ngaiˇ ziinˊ zung i ngiˇ" }
+],
+vocab: ["中意你 (zung i ngiˇ)", "暗晡夜 (am buˊ ia)", "星仔 (senˊ eˋ)", "歡喜 (fonˊ hiˋ)"],
+instruments: "lush R&B electric piano chords, smooth sub-bass, crisp rimshot beat, soulful vocals"
+},
+"客家飲食與人情味": {
+concept: "從熱騰騰的粢粑、擂茶與鹹湯圓出發，寫出客家人「好客」與團圓的溫度，無論走多遠，最讓人想念的永遠是餐桌上的家鄉味。",
+lyrics: [
+{ hk: "一碗燒燒个茶 捧在手心肚", py: "idˋ vonˋ seuˊ seuˊ ge caˇ pungˋ coi suˋ simˊ duˋ" },
+{ hk: "擂茶磨出滿滿 土地个芳味", py: "luiˇ caˇ moˇ cudˋ manˋ manˋ tuˋ ti ge fongˊ mi" },
+{ hk: "大家共下坐 歡喜打嘴鼓", py: "tai gaˊ kiung ha co fonˊ hiˋ daˋ zoi guˋ" },
+{ hk: "承蒙你來尞 這係屋下个味道", py: "siinˇ mungˇ ngiˇ loiˇ liau lia he vugˋ haˊ ge mi do" }
+],
+vocab: ["承蒙你 (siinˇ mungˇ ngiˇ)", "打嘴鼓 (daˋ zoi guˋ)", "食飯 (siid fan)", "屋下 (vugˋ haˊ)"],
+instruments: "upbeat acoustic guitar, traditional Hakka bayin flute accent, clapping rhythm, warm bass"
+}
+};
+function switchTab(tabId) {
+document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+document.getElementById(tabId).classList.add('active');
+event.target.classList.add('active');
+}
+function renderWords(list) {
+const grid = document.getElementById('wordGrid');
+grid.innerHTML = list.map((item, idx) => <div class="word-card"> <div class="word-header"> <span class="hakka-word">${item.hakka}</span> <span class="category-tag">${item.cat}</span> </div> <div class="lang-row"><span class="lang-label">四縣拼音：</span><strong>${item.hakkaPy}</strong></div> <div class="lang-row"><span class="lang-label">華語 / 拼音：</span><span>${item.zh} (${item.zhPy})</span></div> <div class="lang-row"><span class="lang-label">英語 English：</span><span>${item.en}</span></div> <div class="lang-row"><span class="lang-label">日語 日本語：</span><span>${item.jp}</span></div> <button class="copy-btn" onclick="copyText('${item.hakka} (${item.hakkaPy})', this)">📋 複製客語用字與拼音</button> </div>).join('');
+}
+function filterWords() {
+const kw = document.getElementById('searchInput').value.toLowerCase();
+const cat = document.getElementById('categoryFilter').value;
+const filtered = dictionary.filter(item => {
+const matchCat = cat === 'all' || item.cat === cat;
+const matchKw = item.zh.includes(kw) || item.hakka.includes(kw) ||
+item.hakkaPy.toLowerCase().includes(kw) || item.en.toLowerCase().includes(kw) ||
+item.jp.toLowerCase().includes(kw);
+return matchCat && matchKw;
+});
+renderWords(filtered);
+}
+function copyText(text, btn) {
+navigator.clipboard.writeText(text);
+const orig = btn.innerText;
+btn.innerText = "✅ 已複製到剪貼簿！";
+setTimeout(() => btn.innerText = orig, 1500);
+}
+function generateSongIdea() {
+const theme = document.getElementById('themeSelect').value;
+const genre = document.getElementById('genreSelect').value;
+const mood = document.getElementById('moodSelect').value;
+const data = songTemplates[theme];
+const moodEnMap = {
+"溫暖療癒": "warm, healing, tender, comforting",
+"懷舊感傷": "nostalgic, bittersweet, melancholic, emotional",
+"陽光輕快": "sunny, upbeat, breezy, joyful",
+"深夜微醺": "late night, chill, intimate, dreamy"
+};
+const genreEnMap = {
+"現代民謠 Folk": "Modern Indie Folk, acoustic",
+"Lo-fi Hip-Hop Chill": "Lo-fi Hip-Hop, chillhop beats",
+"輕快獨立流行 Indie Pop": "Indie Pop, catchy melody",
+"傳統山歌融合電子 Fusion": "Hakka traditional folk fusion, electronic chillstep",
+"抒情鋼琴 R&B": "Contemporary R&B, soulful piano ballad"
+};
+const aiPrompt = ${genreEnMap[genre]}, ${moodEnMap[mood]}, Hakka language vocals, ${data.instruments}, studio quality, expressive vocal delivery;
+const lyricsHtml = data.lyrics.map(l => <div class="lyric-line"> <div class="lyric-hakka">${l.hk}</div> <div class="lyric-pinyin">${l.py}</div> </div>).join('');
+const pillsHtml = data.vocab.map(v => <span class="pill">${v}</span>).join('');
+document.getElementById('songResult').innerHTML = `
+
+💡 創作核心概念（${theme} × ${mood}）
+${data.concept}
+📝 客語歌詞段落示範（含四縣腔拼音）
+${lyricsHtml}
+
+
+🏷️ 推薦客語特色詞彙包
+${pillsHtml}
+
+
+🎧 AI 音樂生成 Prompt（適用於 Suno AI / Udio）
+${aiPrompt}
+📋 一鍵複製 AI 音樂 Prompt
+
+`;
+}
+function randomizeAndGenerate() {
+const selects = ['themeSelect', 'genreSelect', 'moodSelect'];
+selects.forEach(id => {
+const el = document.getElementById(id);
+el.selectedIndex = Math.floor(Math.random() * el.options.length);
+});
+generateSongIdea();
+}
+// 初始化
+renderWords(dictionary);
+generateSongIdea();
+
