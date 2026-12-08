@@ -147,3 +147,66 @@ render();
 </script>
 </body>
 </html>
+<script>
+const db = [
+  { h: "恁仔細", s: "anˋ ziiˋ se", hl: "anˊ ziiˊ seˋ", z: "謝謝", e: "Thank you" },
+  { h: "食飽吂", s: "siid bauˋ mangˇ", hl: "shid bauˊ mang", z: "吃飽了嗎", e: "Have you eaten?" },
+  { h: "承蒙你", s: "siinˇ mungˇ ngiˇ", hl: "shin mung ngi", z: "多謝照顧", e: "Thank you very much" },
+  { h: "正來尞", s: "zang loiˇ liau", hl: "zhangˋ loi liau+", z: "再來玩", e: "Come visit again" },
+  { h: "客家小炒", s: "hagˋ gaˊ seuˋ cauˋ", hl: "hag gaˋ seuˊ cauˊ", z: "客家小炒", e: "Hakka Stir-fry" },
+  { h: "擂茶", s: "luiˇ caˇ", hl: "lui ca", z: "客家擂茶", e: "Hakka Ground Tea" },
+  { h: "桐花", s: "tungˇ faˊ", hl: "tung fa", z: "油桐花", e: "Tung Blossom" },
+  { h: "月光華華", s: "ngied gongˊ faˇ faˇ", hl: "ngied+ gong fa fa", z: "月光明亮", e: "Bright Moonlight" },
+  { h: "屋下", s: "vugˋ haˊ", hl: "vug ha", z: "家裡、家鄉", e: "Home" },
+  { h: "煞猛打拚", s: "sadˋ mangˊ daˋ biang", hl: "sad mang daˊ biangˋ", z: "努力打拚", e: "Work hard" }
+];
+const songs = {
+  tung: [
+    { h: "五月日頭照山林，白色桐花滿地尋", s: "ngˋ ngied ngidˋ teuˇ zeu sanˊ limˇ, pag sedˋ tungˇ faˊ manˊ ti qimˇ", hl: "ngˊ ngied+ ngid teu zhauˋ san lim, pag+ sed tung fa manˊ ti+ cim", z: "五月太陽照山林，白色桐花滿地尋" },
+    { h: "桐花飛啊飛，月光華華照屋下", s: "tungˇ faˊ biˊ a biˊ, ngied gongˊ faˇ faˇ zeu vugˋ haˊ", hl: "tung fa bi a bi, ngied+ gong fa fa zhauˋ vug ha", z: "桐花飛呀飛，明亮月光照家鄉" },
+    { h: "承蒙你陪𠊎行過，每一段春夏秋冬", s: "siinˇ mungˇ ngiˇ poiˇ ngaiˇ hangˇ go, muiˊ idˋ don cunˊ haˊ qiuˊ dungˊ", hl: "shin mung ngi poi ngai hang goˋ, muiˊ id don+ chun haˋ ciu dung", z: "多謝你陪我走過，每一段春夏秋冬" }
+  ],
+  home: [
+    { h: "夜色漸漸暗下來，月光華華照窗台", s: "ia sedˋ qiam qiam am haˊ loiˇ, ngied gongˊ faˇ faˇ zeu cungˊ toiˇ", hl: "ia+ sed ciam+ ciam+ amˋ ha loi, ngied+ gong fa fa zhauˋ chung toi", z: "夜色漸漸暗下來，月光明亮照窗台" },
+    { h: "想起阿婆問一聲，出外打拚食飽吂", s: "xiongˋ hiˋ aˊ poˇ mun idˋ sangˊ, cudˋ ngoi daˋ biang siid bauˋ mangˇ", hl: "siongˊ hiˊ a po mun+ id shang, chud ngoi+ daˊ biangˋ shid bauˊ mang", z: "想起阿婆問一聲，出外打拚吃飽了嗎" },
+    { h: "心肝肚最想念个，永遠係溫暖屋下", s: "ximˊ gonˊ duˋ zui xiongˋ ngiam ge, iunˋ ienˋ he vunˊ nonˊ vugˋ haˊ", hl: "sim gon duˊ zuiˋ siongˊ ngiam+ gaiˋ, iunˊ ienˊ he+ vun nonˊ vug ha", z: "心裡頭最想念的，永遠是溫暖家鄉" }
+  ],
+  food: [
+    { h: "灶下火光真溫暖，炒出噴香客家小炒", s: "zo haˊ foˋ gongˊ ziinˊ vunˊ nonˊ, cauˋ cudˋ pun hiongˊ hagˋ gaˊ seuˋ cauˋ", hl: "zoˋ ha foˊ gong zhin vun nonˊ, cauˊ chud punˋ hiong hag gaˋ seuˊ cauˊ", z: "廚房火光真溫暖，炒出噴香客家小炒" },
+    { h: "人客來坐食飽吂，配上一杯香擂茶", s: "nginˇ hagˋ loiˇ co siid bauˋ mangˇ, poi song idˋ biˊ hiongˊ luiˇ caˇ", hl: "ngin hag loi co+ shid bauˊ mang, poiˋ shong+ id bi hiong lui ca", z: "客人來坐吃飽了嗎，配上一杯香擂茶" },
+    { h: "恁仔細你來作客，下擺記得正來尞", s: "anˋ ziiˋ se ngiˇ loiˇ zogˋ hagˋ, haˊ baiˋ gi dedˋ zang loiˇ liau", hl: "anˊ ziiˊ seˋ ngi loi zog hag, ha baiˋ giˋ ded zhangˋ loi liau+", z: "謝謝你來作客，下次記得再來玩" }
+  ]
+};
+function render() {
+  const v = document.getElementById("q").value.toLowerCase();
+  document.getElementById("list").innerHTML = db.filter(x =>
+    x.h.includes(v) || x.s.includes(v) || x.hl.includes(v) || x.z.includes(v) || x.e.toLowerCase().includes(v)
+  ).map(x => `<div class="item"><div><div class="hk">${x.h}</div><div class="py">四縣：${x.s}｜海陸：${x.hl}</div><div class="zh">華語：${x.z}｜English：${x.e}</div></div><button class="btn-sm" onclick="add('${x.h}')">+加入</button></div>`).join("");
+}
+function add(w) {
+  const el = document.getElementById("kw");
+  el.value = el.value ? el.value + "、" + w : w;
+}
+function gen() {
+  const t = document.getElementById("theme").value;
+  const g = document.getElementById("genre").value;
+  const st = document.getElementById("struct").value;
+  const d = document.getElementById("dialect").value;
+  const kw = document.getElementById("kw").value || "桐花、承蒙你";
+  let html = <strong>【客語漢字與拼音對照歌詞】</strong><br><br> + songs[t].map(l => `<div class="py">${d === "sixian" ? l.s : l.hl}</div><div class="hk">${l.h}</div><div class="zh">（${l.z}）</div>`).join("");
+  html += `<div class="prompt-box">【AI 音樂生成 Prompt】\nStyle: Hakka Pop, ${g}\nStructure: ${st}\nKeywords: ${kw}</div>`;
+  document.getElementById("out").innerHTML = html;
+}
+function ex() {
+  document.getElementById("theme").value = "tung";
+  document.getElementById("kw").value = "桐花、承蒙你";
+  gen();
+}
+function cp() {
+  navigator.clipboard.writeText(document.getElementById("out").innerText);
+  alert("已複製歌詞與 AI Prompt！");
+}
+render();
+</script>
+</body>
+</html>
