@@ -1,99 +1,320 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#233c63">
-  <meta name="description" content="探索四縣、海陸腔客語詞彙，收藏靈感並製作 AI 客家歌曲提示詞。">
-  <title>山个聲音｜客語拼音與 AI 歌曲創作</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>客語拼音對照與客語歌曲創作互動網頁</title>
   <style>
-    :root{--ink:#24334a;--muted:#77808b;--blue:#304c76;--blue2:#486b96;--cream:#f7f4ed;--paper:#fffefa;--red:#a64e49;--gold:#bd985b;--line:#e9e4da;--green:#597a66;--shadow:0 14px 36px #27394a0d}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI","Noto Sans TC",sans-serif;font-size:15px;line-height:1.65}button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #87a6ce;outline-offset:2px}.wrap{width:min(1180px,calc(100% - 40px));margin:auto}.hero{position:relative;overflow:hidden;background:var(--blue);color:#fff;padding:30px 0 39px}.hero:after{content:"";position:absolute;right:-76px;top:-205px;width:440px;height:440px;border:1px solid #ffffff20;border-radius:50%;box-shadow:0 0 0 35px #ffffff09,0 0 0 70px #ffffff06;pointer-events:none}.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#d7dfeb;font-size:12px;letter-spacing:.12em}.brand{display:flex;align-items:center;gap:9px}.brandmark{display:grid;place-items:center;width:28px;height:28px;border:1px solid #ffffff70;border-radius:50%;color:#ead49e}.eyebrow{margin:25px 0 4px;color:#e7cf9a;font-size:12px;letter-spacing:.18em}.hero h1{max-width:720px;margin:0;font-family:Georgia,"Noto Serif TC",serif;font-size:clamp(30px,5vw,49px);font-weight:500;letter-spacing:.035em;line-height:1.25}.hero-copy{max-width:610px;margin:13px 0 0;color:#d7deea}.hero-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:25px}.nav{display:flex;gap:7px}.nav a{color:#e7edf4;text-decoration:none;padding:8px 13px;border:1px solid #ffffff2d;border-radius:999px;font-size:13px;transition:.2s}.nav a:hover{background:#ffffff18}.motif{color:#d5c291;font-size:12px;letter-spacing:.1em}.main{padding:30px 0 55px}.grid{display:grid;grid-template-columns:minmax(0,1.03fr) minmax(350px,.97fr);gap:22px;align-items:start}.panel{background:var(--paper);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:22px 23px 0}.section-kicker{display:block;color:var(--red);font-size:10px;font-weight:700;letter-spacing:.17em}.panel h2{margin:3px 0 0;font-family:Georgia,"Noto Serif TC",serif;font-size:23px;font-weight:600}.desc{margin:5px 0 0;color:var(--muted);font-size:13px}.badge{flex:none;border:1px solid var(--line);border-radius:999px;color:var(--blue);padding:5px 9px;font-size:11px}.dictionary-body{padding:17px 23px 21px}.searchbox{position:relative}.searchbox svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:#8993a0}.searchbox input{width:100%;height:44px;padding:0 14px 0 40px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink)}.filters{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 15px}.filter{border:1px solid var(--line);background:white;color:#687483;border-radius:999px;padding:5px 12px;font-size:12px;transition:.2s}.filter.active,.filter:hover{background:var(--blue);border-color:var(--blue);color:white}.word-list{display:grid;gap:9px;max-height:496px;overflow:auto;padding-right:3px}.word-card{border:1px solid var(--line);border-radius:12px;padding:12px 13px;background:#fff;transition:border-color .18s,transform .18s}.word-card:hover{border-color:#b5c3d2;transform:translateY(-1px)}.word-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.han{font-size:19px;font-weight:700;letter-spacing:.04em}.meaning{margin-left:8px;color:var(--muted);font-size:12px}.kind{color:var(--green);font-size:10px;background:#edf2ed;border-radius:999px;padding:3px 8px;white-space:nowrap}.pronunciations{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}.pron{display:flex;align-items:center;gap:5px;border:1px solid #e9edf1;border-radius:7px;padding:3px 7px;color:#657287;font-size:11px}.pron b{color:var(--blue);font-weight:600}.tiny{border:0;background:transparent;color:var(--blue2);padding:1px 2px;font-size:10px}.tiny:hover{color:var(--red)}.word-actions{display:flex;justify-content:flex-end;gap:6px;margin-top:7px}.text-btn{border:0;background:transparent;color:#697586;padding:3px 6px;font-size:11px}.text-btn:hover{color:var(--red)}.empty{padding:30px 12px;text-align:center;color:var(--muted);font-size:13px}.composer{position:sticky;top:14px}.composer-body{padding:17px 23px 22px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px 11px}.field label{display:block;margin-bottom:5px;color:#667181;font-size:11px;font-weight:700}.field select,.field input,.field textarea{width:100%;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);padding:9px 10px}.field select,.field input{height:40px}.field textarea{resize:vertical;min-height:68px}.field.wide{grid-column:1/-1}.inspiration{margin:13px 0 16px;padding:11px 12px;border:1px dashed #d5c7a7;border-radius:10px;background:#fbf8ef}.inspiration-title{display:flex;justify-content:space-between;align-items:center;color:#786b50;font-size:11px;font-weight:700}.inspiration-title button{border:0;background:transparent;color:var(--red);font-size:11px}.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}.chip{display:flex;align-items:center;gap:5px;border-radius:999px;background:#fff;border:1px solid #e9e0d1;padding:3px 8px;color:#6d6251;font-size:11px}.chip button{border:0;background:none;color:#998b75;padding:0;line-height:1}.chips-empty{color:#a29a8d;font-size:11px}.actions{display:flex;gap:8px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:9px 13px;border:1px solid transparent;border-radius:9px;font-size:12px;font-weight:700;transition:filter .2s,transform .2s}.btn:hover{filter:brightness(1.06);transform:translateY(-1px)}.btn-primary{flex:1;background:var(--blue);color:white}.btn-secondary{background:white;border-color:var(--line);color:var(--blue)}.prompt-wrap{margin-top:15px;border:1px solid #dce3e8;border-radius:11px;overflow:hidden;background:#f7f9fa}.prompt-top{display:flex;align-items:center;justify-content:space-between;padding:9px 11px;border-bottom:1px solid #e3e8eb;background:#f0f3f5}.prompt-label{color:#5b6976;font-size:10px;font-weight:800;letter-spacing:.12em}.prompt-top span:last-child{color:#89939c;font-size:10px}.prompt-output{display:block;min-height:190px;max-height:330px;overflow:auto;padding:12px;margin:0;white-space:pre-wrap;overflow-wrap:anywhere;color:#495666;font-family:ui-monospace,"Cascadia Code",Consolas,monospace;font-size:11px;line-height:1.8}.prompt-output.placeholder{color:#9ba3aa;font-family:inherit}.copyrow{display:flex;justify-content:flex-end;padding:0 10px 10px}.copyrow .btn{min-height:34px;padding:6px 10px;font-size:11px}.toast{position:fixed;z-index:10;left:50%;bottom:25px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#26394f;color:white;border:1px solid #ffffff22;border-radius:999px;padding:10px 17px;box-shadow:0 8px 26px #18253635;font-size:13px;transition:.25s}.toast.show{opacity:1;transform:translate(-50%,0)}footer{border-top:1px solid var(--line);padding:18px 0 28px;color:#929089;font-size:11px}.footer-inner{display:flex;justify-content:space-between;gap:12px}.heart{color:var(--red)}
-    @media(max-width:860px){.grid{grid-template-columns:1fr}.composer{position:static}.word-list{max-height:480px}}
-    @media(max-width:520px){.wrap{width:min(100% - 26px,1180px)}.hero{padding:22px 0 28px}.eyebrow{margin-top:20px}.hero-bottom{align-items:flex-start;flex-direction:column;gap:11px}.nav a{padding:7px 11px}.motif{font-size:10px}.main{padding-top:18px}.grid{gap:15px}.panel-head{padding:18px 16px 0}.dictionary-body,.composer-body{padding:15px 16px 17px}.panel h2{font-size:21px}.form-grid{gap:11px 8px}.field select,.field input{font-size:12px;padding:8px}.footer-inner{flex-direction:column;gap:3px}}
-    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+    :root {
+      --indigo: #1e3a5f;
+      --indigo-light: #2b6cb0;
+      --bg: #f4f6f9;
+      --accent: #c05621;
+      --accent-hover: #9c4221;
+      --text: #1a202c;
+      --muted: #4a5568;
+      --border: #cbd5e0;
+      --card: #ffffff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Microsoft JhengHei", "PingFang TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 40px;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a5f 0%, #2c5282 100%);
+      color: white;
+      padding: 24px 16px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+    }
+    header h1 { font-size: 1.75rem; margin-bottom: 6px; }
+    header p { font-size: 0.95rem; opacity: 0.9; }
+    .container {
+      max-width: 1140px;
+      margin: 24px auto;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 24px;
+    }
+    @media (max-width: 880px) {
+      .container { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 22px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      border-top: 5px solid var(--indigo);
+    }
+    .card.song-card { border-top-color: var(--accent); }
+    h2 {
+      font-size: 1.25rem;
+      color: var(--indigo);
+      margin-bottom: 14px;
+    }
+    .card.song-card h2 { color: var(--accent-hover); }
+    .search-box {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+    }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .filter-btn {
+      padding: 5px 13px;
+      border: 1px solid var(--indigo);
+      background: white;
+      color: var(--indigo);
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--indigo);
+      color: white;
+    }
+    .vocab-list {
+      max-height: 520px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-right: 4px;
+    }
+    .vocab-item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      background: #f8fafc;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .vocab-info h3 { font-size: 1.08rem; color: var(--indigo); }
+    .vocab-info .pinyin { font-size: 0.88rem; color: #2d3748; margin: 3px 0; }
+    .vocab-info .meaning { font-size: 0.85rem; color: var(--muted); }
+    .badge {
+      background: #e2e8f0;
+      color: #2d3748;
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 10px;
+      margin-left: 6px;
+    }
+    .vocab-actions { display: flex; flex-direction: column; gap: 6px; }
+    .btn-sm {
+      padding: 5px 10px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      white-space: nowrap;
+    }
+    .btn-copy-py { background: #e2e8f0; color: #1a202c; }
+    .btn-copy-py:hover { background: #cbd5e0; }
+    .btn-add { background: var(--indigo); color: white; }
+    .btn-add:hover { background: var(--indigo-light); }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-weight: bold; margin-bottom: 5px; font-size: 0.92rem; }
+    select, input[type="text"] {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-family: inherit;
+    }
+    .btn-row { display: flex; gap: 10px; margin: 14px 0; }
+    .btn-primary {
+      flex: 2;
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 11px;
+      border-radius: 8px;
+      font-size: 0.98rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary {
+      flex: 1;
+      background: #edf2f7;
+      color: #2d3748;
+      border: 1px solid var(--border);
+      padding: 11px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: #e2e8f0; }
+
+    .lyrics-box {
+      background: #fffaf0;
+      border: 1px solid #fbd38d;
+      border-radius: 10px;
+      padding: 16px;
+      min-height: 240px;
+      max-height: 380px;
+      overflow-y: auto;
+      margin-bottom: 12px;
+    }
+    .lyric-section-title {
+      font-weight: bold;
+      color: var(--accent-hover);
+      margin: 10px 0 6px;
+      font-size: 0.95rem;
+    }
+    .lyric-line {
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed #e2e8f0;
+    }
+    .lyric-pinyin {
+      font-size: 0.85rem;
+      color: #2b6cb0;
+      font-family: monospace;
+      font-weight: bold;
+    }
+    .lyric-hakka {
+      font-size: 1.08rem;
+      font-weight: bold;
+      color: #1a202c;
+    }
+    .lyric-zh {
+      font-size: 0.85rem;
+      color: #718096;
+    }
+    .btn-copy-lyrics {
+      width: 100%;
+      padding: 10px;
+      background: #2f855a;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .btn-copy-lyrics:hover { background: #276749; }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #2d3748;
+      color: white;
+      padding: 10px 18px;
+      border-radius: 8px;
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; }
   </style>
 </head>
 <body>
-  <header class="hero">
-    <div class="wrap">
-      <div class="topline"><div class="brand"><span class="brandmark" aria-hidden="true">花</span><span>山个聲音 · HAKKA SOUND STUDIO</span></div><span>語言 × 音樂 × 故鄉</span></div>
-      <p class="eyebrow">HAKKA LANGUAGE &amp; SONG LAB</p>
-      <h1>讓客家話，唱出<br>自己的故事。</h1>
-      <p class="hero-copy">從一句熟悉的客家話開始，把語言的韻味，寫進一首屬於你的歌。</p>
-      <div class="hero-bottom"><nav class="nav" aria-label="頁面導覽"><a href="#dictionary">01　拼音對照</a><a href="#studio">02　歌曲創作</a></nav><span class="motif">✿　桐花白 · 靛青藍 · 山城暖陽　✿</span></div>
+
+<header>
+  <h1>🌸 客語拼音對照與客語歌曲創作互動網頁</h1>
+  <p>多語言客語拼音查詢（四縣腔 / 海陸腔 / 華語 / 英語）＆ 即時生成客語拼音對照歌詞</p>
+</header>
+
+<div class="container">
+  <!-- 左側：多語言客語拼音對照表 -->
+  <section class="card">
+    <h2>📖 1. 多語言客語拼音對照與搜尋</h2>
+    <input type="text" id="searchInput" class="search-box" placeholder="搜尋客語漢字、四縣/海陸拼音、華語或英文..." />
+    <div class="filters" id="filterContainer">
+      <button class="filter-btn active" data-cat="全部">全部</button>
+      <button class="filter-btn" data-cat="問候">問候語</button>
+      <button class="filter-btn" data-cat="飲食">飲食文化</button>
+      <button class="filter-btn" data-cat="自然">自然風景</button>
+      <button class="filter-btn" data-cat="情感">情感表達</button>
     </div>
-  </header>
-  <main class="main wrap">
-    <div class="grid">
-      <section class="panel" id="dictionary" aria-labelledby="dict-title">
-        <div class="panel-head"><div><span class="section-kicker">WORD LIBRARY · 詞彙探索</span><h2 id="dict-title">客語拼音對照</h2><p class="desc">尋一個字、一句話，聽見兩種腔調的聲音。</p></div><span class="badge" id="word-count">20 個詞條</span></div>
-        <div class="dictionary-body">
-          <label class="searchbox"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 4 4"></path></svg><input id="search" type="search" placeholder="搜尋華語、客語漢字或拼音…" autocomplete="off" aria-label="搜尋詞彙"></label>
-          <div class="filters" role="group" aria-label="詞彙分類"><button class="filter active" data-category="全部">全部</button><button class="filter" data-category="問候">問候</button><button class="filter" data-category="飲食">飲食</button><button class="filter" data-category="生活">生活</button><button class="filter" data-category="自然">自然</button><button class="filter" data-category="情感">情感</button></div>
-          <div class="word-list" id="word-list" aria-live="polite"></div>
-        </div>
-      </section>
-      <section class="panel composer" id="studio" aria-labelledby="studio-title">
-        <div class="panel-head"><div><span class="section-kicker">SONGWRITING STUDIO · 創作工作室</span><h2 id="studio-title">AI 歌曲靈感</h2><p class="desc">挑選旋律的方向，讓 AI 陪你把故事寫成歌。</p></div><span class="badge">SUNO · UDIO</span></div>
-        <div class="composer-body">
-          <div class="form-grid">
-            <div class="field"><label for="theme">歌曲主題</label><select id="theme"><option>思念家鄉</option><option>客家美食</option><option>青春追夢</option><option>桐花季戀曲</option><option>節慶團圓</option><option>自訂主題</option></select></div>
-            <div class="field"><label for="genre">曲風選擇</label><select id="genre"><option>Modern Pop</option><option>Acoustic Folk</option><option>Upbeat Hip-hop</option><option>Melodic Rock</option><option>Hakka folk × electronic</option><option>Lo-fi ballad</option></select></div>
-            <div class="field"><label for="mood">歌曲情緒</label><select id="mood"><option>溫暖感動</option><option>輕快活潑</option><option>懷舊思鄉</option><option>熱血勵志</option><option>靜謐療癒</option></select></div>
-            <div class="field"><label for="structure">歌詞段落結構</label><select id="structure"><option>[Intro] - [Verse 1] - [Chorus] - [Verse 2] - [Chorus] - [Outro]</option><option>[Verse 1] - [Chorus] - [Verse 2] - [Chorus] - [Bridge] - [Final Chorus]</option><option>[Intro] - [Verse] - [Chorus] - [Bridge] - [Outro]</option><option>[Verse 1] - [Verse 2] - [Chorus] - [Verse 3] - [Chorus]</option></select></div>
-            <div class="field wide"><label for="keywords">客語關鍵詞 <span style="font-weight:400">（可輸入客語字詞或拼音）</span></label><input id="keywords" type="text" placeholder="例如：屋下、天光、hoiˊ nginˇ"></div>
-            <div class="field wide"><label for="note">額外的創作畫面 <span style="font-weight:400">（選填）</span></label><input id="note" type="text" placeholder="例如：阿婆在灶下煮一鍋熱騰騰的湯"></div>
-          </div>
-          <div class="inspiration"><div class="inspiration-title"><span>✦　歌詞靈感箱 <span id="inspiration-count">(0)</span></span><button type="button" id="clear-inspiration">清空</button></div><div class="chips" id="inspiration-chips"><span class="chips-empty">從左側詞彙卡片收藏喜歡的詞句</span></div></div>
-          <div class="actions"><button class="btn btn-primary" id="generate"><span aria-hidden="true">✦</span> 生成 AI 音樂創作提示詞</button><button class="btn btn-secondary" id="example">瀏覽精選範例</button></div>
-          <div class="prompt-wrap" aria-label="生成的提示詞"><div class="prompt-top"><span class="prompt-label">YOUR CREATIVE PROMPT</span><span>可直接貼入 Suno / Udio</span></div><pre class="prompt-output placeholder" id="prompt-output" aria-live="polite">完成歌曲設定後，點擊「生成 AI 音樂創作提示詞」，在這裡開始你的創作。</pre><div class="copyrow"><button class="btn btn-secondary" id="copy-prompt" disabled><span aria-hidden="true">▣</span> 一鍵複製提示詞</button></div></div>
-        </div>
-      </section>
+    <div class="vocab-list" id="vocabList"></div>
+  </section>
+
+  <!-- 右側：客語拼音歌曲創作產生器 -->
+  <section class="card song-card">
+    <h2>🎵 2. 客語歌曲創作（含客語漢字與拼音對照）</h2>
+    
+    <div class="grid-2">
+      <div class="form-group">
+        <label for="songTheme">歌曲主題</label>
+        <select id="songTheme">
+          <option value="tung">五月桐花季的浪漫戀曲</option>
+          <option value="home">思念家鄉與童年回憶</option>
+          <option value="food">客家美食與人情味</option>
+          <option value="dream">離鄉背井與青春追夢</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="dialectSelect">拼音顯示腔調</label>
+        <select id="dialectSelect">
+          <option value="sixian">四縣腔客語拼音</option>
+          <option value="hailu">海陸腔客語拼音</option>
+        </select>
+      </div>
     </div>
-  </main>
-  <footer><div class="wrap footer-inner"><span>山个聲音 · 客語拼音與 AI 歌曲創作</span><span>四縣、海陸拼音依常見用字整理　<span class="heart">✿</span>　用母語，唱自己的歌</span></div></footer>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script>
-    // 詞條集中於此，便於日後校訂拼音與擴充資料。
-    const words = [
-      {han:"你好",meaning:"你好",cat:"問候",sx:"ngiˇ hoˋ",hl:"ngiˇ hoˊ"},
-      {han:"食飽吂？",meaning:"吃飽了嗎？",cat:"問候",sx:"siid bauˋ mangˇ?",hl:"shidˋ bauˊ mangˋ?"},
-      {han:"承蒙你",meaning:"謝謝你",cat:"問候",sx:"shinˇ mungˇ ngiˇ",hl:"shinˇ mungˋ ngiˇ"},
-      {han:"恁早",meaning:"早安",cat:"問候",sx:"anˋ zoˋ",hl:"anˊ zhoˊ"},
-      {han:"正來尞",meaning:"歡迎來玩",cat:"問候",sx:"zhang loiˇ liauˊ",hl:"zhangˋ loiˇ liauˊ"},
-      {han:"粄條",meaning:"粄條",cat:"飲食",sx:"banˋ tiauˇ",hl:"banˊ tiauˋ"},
-      {han:"擂茶",meaning:"擂茶",cat:"飲食",sx:"luiˇ caˇ",hl:"luiˇ caˋ"},
-      {han:"客家菜",meaning:"客家料理",cat:"飲食",sx:"hagˋ gaˊ coi",hl:"hagˋ gaˋ coiˇ"},
-      {han:"鹹菜",meaning:"醃漬芥菜",cat:"飲食",sx:"hamˇ coi",hl:"hamˇ coiˇ"},
-      {han:"福菜",meaning:"發酵芥菜",cat:"飲食",sx:"fugˋ coi",hl:"fugˋ coiˇ"},
-      {han:"屋下",meaning:"家裡、家中",cat:"生活",sx:"vugˋ haˊ",hl:"vugˋ haˋ"},
-      {han:"𠊎屋下",meaning:"我家",cat:"生活",sx:"ngaiˇ vugˋ haˊ",hl:"ngaiˇ vugˋ haˋ"},
-      {han:"細人仔",meaning:"小孩子",cat:"生活",sx:"seˋ nginˇ eˋ",hl:"seˇ nginˋ eˋ"},
-      {han:"行路",meaning:"走路",cat:"生活",sx:"hangˇ lu",hl:"hangˋ luˇ"},
-      {han:"天光",meaning:"天亮、黎明",cat:"自然",sx:"tienˊ gongˊ",hl:"tienˋ gongˋ"},
-      {han:"日頭",meaning:"太陽",cat:"自然",sx:"ngidˋ teuˇ",hl:"ngidˋ teuˋ"},
-      {han:"落雨",meaning:"下雨",cat:"自然",sx:"logˋ vuˊ",hl:"logˋ vuˋ"},
-      {han:"桐花",meaning:"油桐花",cat:"自然",sx:"tungˇ faˊ",hl:"tungˋ faˋ"},
-      {han:"想你",meaning:"想念你",cat:"情感",sx:"xiongˋ ngiˇ",hl:"siongˊ ngiˇ"},
-      {han:"心肝寶貝",meaning:"心肝寶貝",cat:"情感",sx:"ximˊ gonˊ boˋ buiˋ",hl:"simˋ gonˋ boˊ buiˊ"}
-    ];
-    const list=document.querySelector('#word-list'),search=document.querySelector('#search'),filters=[...document.querySelectorAll('.filter')];
-    let category='全部';const inspiration=new Map();let toastTimer;
-    const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-    function renderWords(){const q=search.value.trim().toLocaleLowerCase();const found=words.map((w,i)=>({...w,i})).filter(w=>(category==='全部'||w.cat===category)&&(!q||[w.han,w.meaning,w.cat,w.sx,w.hl].some(x=>x.toLocaleLowerCase().includes(q))));document.querySelector('#word-count').textContent=`${found.length} 個詞條`;if(!found.length){list.innerHTML='<div class="empty">找不到符合的詞條，試試其他關鍵字吧。</div>';return}list.innerHTML=found.map(w=>`<article class="word-card"><div class="word-top"><div><span class="han">${escapeHTML(w.han)}</span><span class="meaning">${escapeHTML(w.meaning)}</span></div><span class="kind">${escapeHTML(w.cat)}</span></div><div class="pronunciations"><span class="pron">四縣 <b>${escapeHTML(w.sx)}</b><button class="tiny copy-syllable" data-text="${escapeHTML(w.sx)}" aria-label="複製四縣腔拼音">複製</button></span><span class="pron">海陸 <b>${escapeHTML(w.hl)}</b><button class="tiny copy-syllable" data-text="${escapeHTML(w.hl)}" aria-label="複製海陸腔拼音">複製</button></span></div><div class="word-actions"><button class="text-btn add-word" data-index="${w.i}">${inspiration.has(w.i)?'✓ 已收藏':'＋ 加入歌詞靈感箱'}</button></div></article>`).join('')}
-    function renderInspiration(){const box=document.querySelector('#inspiration-chips');document.querySelector('#inspiration-count').textContent=`(${inspiration.size})`;if(!inspiration.size){box.innerHTML='<span class="chips-empty">從左側詞彙卡片收藏喜歡的詞句</span>';return}box.innerHTML=[...inspiration].map(([i,w])=>`<span class="chip">${escapeHTML(w.han)}<button type="button" data-remove="${i}" aria-label="移除${escapeHTML(w.han)}">×</button></span>`).join('')}
-    function toast(message){const el=document.querySelector('#toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2200)}
-    async function copyText(value){try{if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(value);else{const ta=document.createElement('textarea');ta.value=value;ta.style.position='fixed';ta.style.opacity='0';document.body.append(ta);ta.select();const ok=document.execCommand('copy');ta.remove();if(!ok)throw Error('clipboard unavailable')}toast('已複製到剪貼簿！')}catch{toast('複製失敗，請手動選取文字。')}}
-    search.addEventListener('input',renderWords);filters.forEach(btn=>btn.addEventListener('click',()=>{category=btn.dataset.category;filters.forEach(b=>b.classList.toggle('active',b===btn));renderWords()}));
-    list.addEventListener('click',e=>{const copy=e.target.closest('.copy-syllable');if(copy){copyText(copy.dataset.text);return}const add=e.target.closest('.add-word');if(add){const i=Number(add.dataset.index);if(inspiration.has(i))inspiration.delete(i);else inspiration.set(i,words[i]);renderInspiration();renderWords()}});
-    document.querySelector('#inspiration-chips').addEventListener('click',e=>{const btn=e.target.closest('[data-remove]');if(btn){inspiration.delete(Number(btn.dataset.remove));renderInspiration();renderWords()}});
-    document.querySelector('#clear-inspiration').addEventListener('click',()=>{inspiration.clear();renderInspiration();renderWords()});
-    function makePrompt(){const theme=document.querySelector('#theme').value,genre=document.querySelector('#genre').value,mood=document.querySelector('#mood').value,structure=document.querySelector('#structure').value,notes=document.querySelector('#note').value.trim();const kw=[...inspiration.values()].map(w=>`${w.han} (${w.sx}; ${w.hl})`);if(document.querySelector('#keywords').value.trim())kw.push(document.querySelector('#keywords').value.trim());const keywordText=kw.length?kw.join('、'):'請自然融入合適的客語詞彙，並在歌詞中附上拼音提示';return `STYLE TAGS\n${genre}, Hakka folk influence, ${mood} mood, warm acoustic instruments, melodic and memorable chorus, authentic Taiwanese Hakka cultural atmosphere, clear lead vocals, polished studio production\n\nSONGWRITING BRIEF\n請為「${theme}」創作一首原創歌曲，融合客家文化與當代生活。歌詞以自然、易唱的繁體中文為主，於副歌與關鍵句穿插客語；客語用字親切準確，並在客語句後以括號附上拼音，讓學習者能跟唱。避免生硬直譯與刻板印象，寫出具體而有畫面的故事。\n\nHakka keywords to weave in: ${keywordText}${notes?`\n\nAdditional imagery: ${notes}`:''}\n\nLYRIC STRUCTURE\n${structure}\n\nKeep the chorus memorable and singable. Use section labels exactly as shown. Give the song an original title.`}
-    document.querySelector('#generate').addEventListener('click',()=>{const output=document.querySelector('#prompt-output');output.textContent=makePrompt();output.classList.remove('placeholder');document.querySelector('#copy-prompt').disabled=false;toast('創作提示詞已生成！')});
-    document.querySelector('#copy-prompt').addEventListener('click',()=>{const out=document.querySelector('#prompt-output');if(!document.querySelector('#copy-prompt').disabled)copyText(out.textContent)});
-    document.querySelector('#example').addEventListener('click',()=>{document.querySelector('#theme').value='桐花季戀曲';document.querySelector('#genre').value='Hakka folk × electronic';document.querySelector('#mood').value='溫暖感動';document.querySelector('#structure').selectedIndex=0;document.querySelector('#keywords').value='桐花、天光、屋下、想你';document.querySelector('#note').value='春風吹過山城的桐花林，兩個青梅竹馬在老街重逢';inspiration.clear();[14,17,10,18].forEach(i=>inspiration.set(i,words[i]));renderInspiration();renderWords();document.querySelector('#generate').click();document.querySelector('#studio').scrollIntoView({behavior:'smooth',block:'start'})});
-    renderWords();renderInspiration();
-  </script>
-</body>
-</html>
+
+    <div class="grid-2">
+      <div class="form-group">
+        <label for="songGenre">曲風與情緒</label>
+        <select id="songGenre">
+          <option value="溫暖民謠抒情">溫暖民謠抒情</option>
+          <option value="輕快現代流行">輕快現代流行</option>
+          <option value="懷舊山歌融合風">懷舊山歌融合風</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="keywordsInput">融入客語關鍵詞（點左側加入）</label>
+        <input type="text" id="keywordsInput" placeholder="例如：桐花、承蒙你" />
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn-primary" id="generateBtn">✨ 生成客語拼音歌詞</button>
+      <button class="btn-secondary" id="exampleBtn">💡 瀏覽精選範例</button>
+    </div>
+
+    <div class="lyrics-box" id="lyricsOutput">
+      <p style="color:#718096; text-align:center; padding-top:70px;">請選擇主題與拼音腔調後，點擊「✨ 生成客語拼音歌詞」或「💡 瀏覽精選範例」，即可在此查看逐句標註拼音的客語歌曲！</p>
+    </div>
+
+    <button class="btn-copy-lyrics" id="copyLyricsBtn">📋 一鍵複製完整客語歌詞（含拼音）</button>
+  </section>
+</div>
+
+<div class="toast" id="toast">已複製！</div>
+
+<script>
+  const vocabData = [
+    { hakka: "恁仔細", sixian: "anˋ ziiˋ se", hailu: "anˊ ziiˊ seˋ", zh: "謝謝", en: "Thank you", category: "問候" },
+    { hakka: "食飽吂", sixian: "siid bauˋ mangˇ", hailu: "shid bauˊ mang", zh: "吃飽了嗎", en: "Have you eaten?", category: "問候" },
+    { hakka: "好久無見", sixian: "hoˋ giuˋ moˇ gien", hailu: "hoˊ giuˊ mo gienˋ", zh: "好久不見", en: "Long time no see", category: "問候" },
+    { hakka: "承蒙你", sixian: "siinˇ mungˇ ngiˇ", hailu: "shin mung ngi", zh: "多謝你照顧", en: "Much obliged", category: "問候" },
+    { hakka: "正來尞", sixian: "zang loiˇ liau", hailu: "zhangˋ loi liau+", zh: "再來玩（道別）", en: "Come visit again", category: "問候" },
+    { hakka: "客家小炒", sixian: "hagˋ gaˊ seuˋ cauˋ", hailu: "hag gaˋ seuˊ cauˊ", zh: "客家小炒", en: "Hakka Stir-fry", category: "飲食" },
+    { hakka: "擂茶", sixian: "luiˇ caˇ", hailu: "lui ca", zh: "客家擂茶", en: "Hakka Ground Tea", category: "飲食" },
+    { hakka: "粄條", sixian: "banˋ diauˇ", hailu: "banˊ tiau", zh: "客家粄條", en: "Hakka Flat Noodles", category: "飲食" },
+    { hakka: "酸菜湯", sixian: "sonˊ coi tongˊ", hailu: "son coiˋ tong", zh: "酸菜湯", en: "Pickled Mustard Soup", category: "飲食" },
+    { hakka: "桐花", sixian: "tungˇ faˊ", hailu: "tung fa", zh: "油桐花（五月雪）", en: "Tung Blossom", category: "自然" },
+    { hakka: "山歌", sixian: "sanˊ goˊ", hailu: "san go", zh: "客家山歌", en: "Hakka Mountain Song", category: "自然" },
+    { hakka: "日頭", sixian: "ngidˋ teuˇ", hailu: "ngid teu", zh: "太陽", en: "Sun / Sunshine", category: "自然" },
