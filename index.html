@@ -1,233 +1,149 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>客語拼音對照與歌曲創作靈感工作站</title>
-  <style>
-    :root {
-      --indigo: #1E3A5F;
-      --indigo-dark: #132640;
-      --indigo-light: #2E5A88;
-      --bg: #F6F5F0;
-      --card: #FFFFFF;
-      --text: #1F2937;
-      --muted: #64748B;
-      --accent: #D97706;
-      --accent-hover: #B45309;
-      --border: #E2E8F0;
-      --tag-bg: #EEF2FF;
-      --green-bg: #ECFDF5;
-      --green-text: #065F46;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; }
-    body { background-color: var(--bg); color: var(--text); line-height: 1.65; }
-
-    header {
-      background: linear-gradient(135deg, var(--indigo-dark), var(--indigo-light));
-      color: #FFFFFF;
-      padding: 2.5rem 1.2rem;
-      text-align: center;
-      box-shadow: 0 4px 16px rgba(19, 38, 64, 0.2);
-    }
-    header h1 { font-size: 1.95rem; margin-bottom: 0.5rem; letter-spacing: 1px; }
-    header p { font-size: 0.98rem; opacity: 0.92; max-width: 760px; margin: 0 auto; }
-
-    .container { max-width: 1180px; margin: 0 auto; padding: 1.8rem 1rem 3.5rem; }
-
-    .tabs { display: flex; gap: 0.9rem; justify-content: center; margin-bottom: 1.8rem; flex-wrap: wrap; }
-    .tab-btn {
-      padding: 0.85rem 1.8rem;
-      border: 2px solid var(--indigo);
-      background: #FFFFFF;
-      color: var(--indigo);
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 1.02rem;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-    .tab-btn.active, .tab-btn:hover {
-      background: var(--indigo);
-      color: #FFFFFF;
-      box-shadow: 0 4px 12px rgba(30, 58, 95, 0.22);
-    }
-    .section { display: none; }
-    .section.active { display: block; }
-
-    .controls {
-      display: flex;
-      gap: 0.8rem;
-      margin-bottom: 1rem;
-      flex-wrap: wrap;
-      background: var(--card);
-      padding: 1.2rem;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
-    }
-    .controls input, .controls select {
-      padding: 0.72rem 1rem;
-      border: 1px solid #CBD5E1;
-      border-radius: 8px;
-      font-size: 0.95rem;
-      flex: 1;
-      min-width: 210px;
-      outline: none;
-    }
-    .controls input:focus, .controls select:focus { border-color: var(--indigo); }
-    .view-toggle, .reset-btn {
-      padding: 0.72rem 1.1rem;
-      background: #F1F5F9;
-      border: 1px solid #CBD5E1;
-      border-radius: 8px;
-      color: var(--text);
-      font-weight: 700;
-      font-size: 0.9rem;
-      cursor: pointer;
-    }
-    .view-toggle.active { background: var(--indigo); color: #FFFFFF; border-color: var(--indigo); }
-    .reset-btn:hover { background: #E2E8F0; }
-
-    .status-bar { font-size: 0.92rem; color: var(--muted); margin-bottom: 1rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; }
-
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1.15rem; }
-    .word-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.3rem;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.2s, border-color 0.2s;
-    }
-    .word-card:hover { transform: translateY(-3px); border-color: var(--indigo); }
-    .word-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px dashed var(--border);
-      padding-bottom: 0.7rem;
-      margin-bottom: 0.85rem;
-    }
-    .hakka-title { font-size: 1.5rem; font-weight: 800; color: var(--indigo); }
-    .hakka-sub { font-size: 0.95rem; color: var(--muted); margin-left: 0.4rem; font-weight: 600; }
-    .category-tag { font-size: 0.78rem; background: var(--tag-bg); color: var(--indigo); padding: 0.25rem 0.75rem; border-radius: 999px; font-weight: 700; }
-    .lang-list { display: flex; flex-direction: column; gap: 0.45rem; font-size: 0.92rem; }
-    .lang-row { display: flex; justify-content: space-between; gap: 0.6rem; border-bottom: 1px solid #F8FAFC; padding-bottom: 0.25rem; }
-    .lang-label { color: var(--muted); font-weight: 600; white-space: nowrap; }
-    .lang-val { text-align: right; color: var(--text); font-weight: 500; }
-    .py-sixian { color: var(--indigo); font-weight: 700; font-family: monospace; font-size: 0.98rem; }
-    .py-hailu { color: #0F766E; font-weight: 700; font-family: monospace; font-size: 0.95rem; }
-    .copy-btn {
-      margin-top: 1rem;
-      width: 100%;
-      padding: 0.6rem;
-      background: #F8FAFC;
-      border: 1px solid #CBD5E1;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 0.88rem;
-      color: var(--indigo);
-      font-weight: 700;
-      transition: 0.2s;
-    }
-    .copy-btn:hover { background: var(--indigo); color: #FFFFFF; border-color: var(--indigo); }
-
-    .table-wrap { overflow-x: auto; background: var(--card); border-radius: 14px; border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.04); display: none; }
-    table { width: 100%; border-collapse: collapse; min-width: 920px; font-size: 0.92rem; }
-    th { background: var(--indigo); color: #FFFFFF; text-align: left; padding: 0.9rem 0.8rem; font-weight: 700; white-space: nowrap; }
-    td { padding: 0.85rem 0.8rem; border-bottom: 1px solid var(--border); vertical-align: middle; }
-    tr:hover td { background: #F8FAFC; }
-    .mini-copy { padding: 0.35rem 0.65rem; background: var(--tag-bg); color: var(--indigo); border: none; border-radius: 6px; font-weight: 700; cursor: pointer; font-size: 0.82rem; }
-    .mini-copy:hover { background: var(--indigo); color: #FFFFFF; }
-
-    .generator-panel {
-      background: var(--card);
-      padding: 1.7rem;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      margin-bottom: 1.6rem;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
-    }
-    .panel-title { font-size: 1.2rem; font-weight: 800; color: var(--indigo); margin-bottom: 1.1rem; }
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-bottom: 1.3rem; }
-    .form-group label { display: block; font-size: 0.88rem; font-weight: 700; color: var(--indigo); margin-bottom: 0.4rem; }
-    .form-group select { width: 100%; padding: 0.72rem; border-radius: 8px; border: 1px solid #CBD5E1; font-size: 0.95rem; background: #FFF; }
-    .btn-row { display: flex; gap: 0.8rem; flex-wrap: wrap; }
-    .primary-btn {
-      flex: 2;
-      min-width: 220px;
-      padding: 0.88rem 1.3rem;
-      background: var(--indigo);
-      color: #FFFFFF;
-      border: none;
-      border-radius: 8px;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .primary-btn:hover { background: var(--indigo-dark); }
-    .random-btn {
-      flex: 1;
-      min-width: 160px;
-      padding: 0.88rem 1.3rem;
-      background: var(--accent);
-      color: #FFFFFF;
-      border: none;
-      border-radius: 8px;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .random-btn:hover { background: var(--accent-hover); }
-
-    .result-card {
-      background: var(--card);
-      padding: 1.9rem;
-      border-radius: 14px;
-      border-left: 6px solid var(--indigo);
-      border-top: 1px solid var(--border);
-      border-right: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      box-shadow: 0 4px 16px rgba(0,0,0,0.05);
-      margin-bottom: 2.2rem;
-    }
-    .result-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.3rem; border-bottom: 1px solid var(--border); padding-bottom: 0.9rem; }
-    .result-header h2 { font-size: 1.38rem; color: var(--indigo); }
-    .badge-group { display: flex; gap: 0.5rem; flex-wrap: wrap; }
-    .badge { background: var(--tag-bg); color: var(--indigo); padding: 0.28rem 0.8rem; border-radius: 999px; font-size: 0.83rem; font-weight: 700; }
-
-    .result-block { margin-bottom: 1.5rem; }
-    .result-block h3 { font-size: 1.08rem; color: var(--indigo); margin-bottom: 0.6rem; }
-    .concept-text { background: #F8FAFC; padding: 1.1rem; border-radius: 8px; border: 1px solid var(--border); font-size: 0.97rem; }
-
-    .lyrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1rem; }
-    .lyric-section-box { background: #F8FAFC; padding: 1.15rem; border-radius: 10px; border: 1px solid var(--border); }
-    .lyric-section-title { font-size: 0.86rem; font-weight: 800; color: var(--accent); margin-bottom: 0.65rem; letter-spacing: 0.5px; }
-    .lyric-line { margin-bottom: 0.8rem; }
-    .lyric-hakka { font-weight: 700; font-size: 1.06rem; color: #111827; }
-    .lyric-pinyin { font-size: 0.86rem; color: var(--indigo-light); font-family: monospace; }
-    .lyric-zh { font-size: 0.84rem; color: var(--muted); }
-
-    .vocab-pills { display: flex; gap: 0.6rem; flex-wrap: wrap; }
-    .pill { background: #FEF3C7; color: #92400E; padding: 0.38rem 0.9rem; border-radius: 999px; font-size: 0.88rem; font-weight: 700; }
-
-    .prompt-container { background: #0F172A; color: #F8FAFC; padding: 1.2rem; border-radius: 10px; }
-    .prompt-label { font-size: 0.82rem; color: #94A3B8; margin-bottom: 0.4rem; }
-    .prompt-text { font-family: monospace; font-size: 0.96rem; line-height: 1.55; margin-bottom: 0.9rem; word-break: break-word; color: #38BDF8; }
-    .copy-prompt-btn {
-      padding: 0.55rem 1.1rem;
-      background: #2563EB;
-      color: #FFFFFF;
-      border: none;
-      border-radius: 6px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      cursor: pointer;
-    }
-    .copy-prompt-btn:hover { background: #1D4ED8; }
-
-    .preset-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>客語拼音對照與歌曲創作靈感網頁</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background: #f0f4f8; color: #1a202c; margin: 0; padding-bottom: 30px; }
+  header { background: #1e3a5f; color: white; text-align: center; padding: 20px; }
+  .wrap { max-width: 1100px; margin: 20px auto; padding: 0 15px; display: grid; grid-template-columns: 1fr 1.1fr; gap: 20px; }
+  @media (max-width: 820px) { .wrap { grid-template-columns: 1fr; } }
+  .box { background: white; border-radius: 10px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); border-top: 4px solid #1e3a5f; }
+  .box.right { border-top-color: #c05621; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  label { font-size: 0.88rem; font-weight: bold; display: block; margin-top: 6px; }
+  input, select { width: 100%; padding: 8px; margin: 4px 0 8px; border: 1px solid #cbd5e0; border-radius: 6px; box-sizing: border-box; }
+  .item { border: 1px solid #e2e8f0; padding: 10px; border-radius: 6px; margin-bottom: 8px; background: #f8fafc; display: flex; justify-content: space-between; align-items: center; }
+  button { cursor: pointer; border: none; border-radius: 6px; padding: 9px 12px; font-weight: bold; }
+  .btn-main { background: #c05621; color: white; width: 100%; font-size: 0.98rem; margin: 6px 0; }
+  .btn-sub { background: #edf2f7; color: #2d3748; width: 49%; margin-bottom: 10px; }
+  .btn-copy { background: #2f855a; color: white; width: 49%; margin-bottom: 10px; }
+  .btn-sm { background: #1e3a5f; color: white; font-size: 0.8rem; padding: 5px 8px; }
+  .out { background: #fffaf0; border: 1px solid #fbd38d; padding: 14px; border-radius: 8px; min-height: 220px; }
+  .py { color: #2b6cb0; font-family: monospace; font-size: 0.88rem; font-weight: bold; }
+  .hk { font-size: 1.05rem; font-weight: bold; }
+  .zh { color: #718096; font-size: 0.84rem; margin-bottom: 8px; }
+  .prompt-box { background: #1a202c; color: #f7fafc; padding: 10px; border-radius: 6px; font-family: monospace; font-size: 0.84rem; margin-top: 10px; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🌸 客語拼音對照與歌曲創作靈感網頁</h1>
+  <p>客語／多國語拼音對照查詢 ＆ 客語拼音歌詞與 AI 音樂生成 Prompt 產生器</p>
+</header>
+<div class="wrap">
+  <div class="box">
+    <h2>📖 1. 客語／多國語拼音對照查詢</h2>
+    <input type="text" id="q" placeholder="搜尋客語漢字、四縣/海陸拼音、華語或英語..." oninput="render()">
+    <div id="list"></div>
+  </div>
+  <div class="box right">
+    <h2>🎵 2. 客語歌曲創作提示與拼音歌詞</h2>
+    <div class="row2">
+      <div>
+        <label>歌曲主題</label>
+        <select id="theme">
+          <option value="tung">五月桐花季戀曲</option>
+          <option value="home">思念家鄉與屋下</option>
+          <option value="food">客家美食人情味</option>
+        </select>
+      </div>
+      <div>
+        <label>音樂曲風</label>
+        <select id="genre">
+          <option value="Warm Acoustic Folk Pop">溫暖民謠流行 (Folk Pop)</option>
+          <option value="Modern R&B Lo-fi">現代 R&B / 輕饒舌</option>
+          <option value="Hakka Mountain Song Electronic">傳統山歌融合電子</option>
+        </select>
+      </div>
+    </div>
+    <div class="row2">
+      <div>
+        <label>歌詞段落結構</label>
+        <select id="struct">
+          <option value="[Intro] - [Verse 1] - [Chorus] - [Outro]">標準結構：Verse - Chorus - Outro</option>
+          <option value="[Verse] - [Pre-Chorus] - [Chorus]">情感堆疊：Verse - Pre-Chorus - Chorus</option>
+        </select>
+      </div>
+      <div>
+        <label>拼音顯示腔調</label>
+        <select id="dialect" onchange="gen()">
+          <option value="sixian">四縣腔拼音</option>
+          <option value="hailu">海陸腔拼音</option>
+        </select>
+      </div>
+    </div>
+    <label>融入客語關鍵詞</label>
+    <input type="text" id="kw" placeholder="點左側「+加入」或自行輸入">
+    <button class="btn-main" onclick="gen()">✨ 產生客語拼音歌詞與 AI 創作提示</button>
+    <div style="display:flex; justify-content:space-between;">
+      <button class="btn-sub" onclick="ex()">💡 瀏覽精選範例</button>
+      <button class="btn-copy" onclick="cp()">📋 一鍵複製全部</button>
+    </div>
+    <div class="out" id="out">請點擊上方按鈕，立即產生「客語漢字＋拼音對照歌詞」與「AI 音樂生成 Prompt」！</div>
+  </div>
+</div>
+<script>
+const db = [
+  { h: "恁仔細", s: "anˋ ziiˋ se", hl: "anˊ ziiˊ seˋ", z: "謝謝", e: "Thank you" },
+  { h: "食飽吂", s: "siid bauˋ mangˇ", hl: "shid bauˊ mang", z: "吃飽了嗎", e: "Have you eaten?" },
+  { h: "承蒙你", s: "siinˇ mungˇ ngiˇ", hl: "shin mung ngi", z: "多謝照顧", e: "Thank you very much" },
+  { h: "正來尞", s: "zang loiˇ liau", hl: "zhangˋ loi liau+", z: "再來玩", e: "Come visit again" },
+  { h: "客家小炒", s: "hagˋ gaˊ seuˋ cauˋ", hl: "hag gaˋ seuˊ cauˊ", z: "客家小炒", e: "Hakka Stir-fry" },
+  { h: "擂茶", s: "luiˇ caˇ", hl: "lui ca", z: "客家擂茶", e: "Hakka Ground Tea" },
+  { h: "桐花", s: "tungˇ faˊ", hl: "tung fa", z: "油桐花", e: "Tung Blossom" },
+  { h: "月光華華", s: "ngied gongˊ faˇ faˇ", hl: "ngied+ gong fa fa", z: "月光明亮", e: "Bright Moonlight" },
+  { h: "屋下", s: "vugˋ haˊ", hl: "vug ha", z: "家裡、家鄉", e: "Home" },
+  { h: "煞猛打拚", s: "sadˋ mangˊ daˋ biang", hl: "sad mang daˊ biangˋ", z: "努力打拚", e: "Work hard" }
+];
+const songs = {
+  tung: [
+    { h: "五月日頭照山林，白色桐花滿地尋", s: "ngˋ ngied ngidˋ teuˇ zeu sanˊ limˇ, pag sedˋ tungˇ faˊ manˊ ti qimˇ", hl: "ngˊ ngied+ ngid teu zhauˋ san lim, pag+ sed tung fa manˊ ti+ cim", z: "五月太陽照山林，白色桐花滿地尋" },
+    { h: "桐花飛啊飛，月光華華照屋下", s: "tungˇ faˊ biˊ a biˊ, ngied gongˊ faˇ faˇ zeu vugˋ haˊ", hl: "tung fa bi a bi, ngied+ gong fa fa zhauˋ vug ha", z: "桐花飛呀飛，明亮月光照家鄉" },
+    { h: "承蒙你陪𠊎行過，每一段春夏秋冬", s: "siinˇ mungˇ ngiˇ poiˇ ngaiˇ hangˇ go, muiˊ idˋ don cunˊ haˊ qiuˊ dungˊ", hl: "shin mung ngi poi ngai hang goˋ, muiˊ id don+ chun haˋ ciu dung", z: "多謝你陪我走過，每一段春夏秋冬" }
+  ],
+  home: [
+    { h: "夜色漸漸暗下來，月光華華照窗台", s: "ia sedˋ qiam qiam am haˊ loiˇ, ngied gongˊ faˇ faˇ zeu cungˊ toiˇ", hl: "ia+ sed ciam+ ciam+ amˋ ha loi, ngied+ gong fa fa zhauˋ chung toi", z: "夜色漸漸暗下來，月光明亮照窗台" },
+    { h: "想起阿婆問一聲，出外打拚食飽吂", s: "xiongˋ hiˋ aˊ poˇ mun idˋ sangˊ, cudˋ ngoi daˋ biang siid bauˋ mangˇ", hl: "siongˊ hiˊ a po mun+ id shang, chud ngoi+ daˊ biangˋ shid bauˊ mang", z: "想起阿婆問一聲，出外打拚吃飽了嗎" },
+    { h: "心肝肚最想念个，永遠係溫暖屋下", s: "ximˊ gonˊ duˋ zui xiongˋ ngiam ge, iunˋ ienˋ he vunˊ nonˊ vugˋ haˊ", hl: "sim gon duˊ zuiˋ siongˊ ngiam+ gaiˋ, iunˊ ienˊ he+ vun nonˊ vug ha", z: "心裡頭最想念的，永遠是溫暖家鄉" }
+  ],
+  food: [
+    { h: "灶下火光真溫暖，炒出噴香客家小炒", s: "zo haˊ foˋ gongˊ ziinˊ vunˊ nonˊ, cauˋ cudˋ pun hiongˊ hagˋ gaˊ seuˋ cauˋ", hl: "zoˋ ha foˊ gong zhin vun nonˊ, cauˊ chud punˋ hiong hag gaˋ seuˊ cauˊ", z: "廚房火光真溫暖，炒出噴香客家小炒" },
+    { h: "人客來坐食飽吂，配上一杯香擂茶", s: "nginˇ hagˋ loiˇ co siid bauˋ mangˇ, poi song idˋ biˊ hiongˊ luiˇ caˇ", hl: "ngin hag loi co+ shid bauˊ mang, poiˋ shong+ id bi hiong lui ca", z: "客人來坐吃飽了嗎，配上一杯香擂茶" },
+    { h: "恁仔細你來作客，下擺記得正來尞", s: "anˋ ziiˋ se ngiˇ loiˇ zogˋ hagˋ, haˊ baiˋ gi dedˋ zang loiˇ liau", hl: "anˊ ziiˊ seˋ ngi loi zog hag, ha baiˋ giˋ ded zhangˋ loi liau+", z: "謝謝你來作客，下次記得再來玩" }
+  ]
+};
+function render() {
+  const v = document.getElementById("q").value.toLowerCase();
+  document.getElementById("list").innerHTML = db.filter(x =>
+    x.h.includes(v) || x.s.includes(v) || x.hl.includes(v) || x.z.includes(v) || x.e.toLowerCase().includes(v)
+  ).map(x => `<div class="item"><div><div class="hk">${x.h}</div><div class="py">四縣：${x.s}｜海陸：${x.hl}</div><div class="zh">華語：${x.z}｜English：${x.e}</div></div><button class="btn-sm" onclick="add('${x.h}')">+加入</button></div>`).join("");
+}
+function add(w) {
+  const el = document.getElementById("kw");
+  el.value = el.value ? el.value + "、" + w : w;
+}
+function gen() {
+  const t = document.getElementById("theme").value;
+  const g = document.getElementById("genre").value;
+  const st = document.getElementById("struct").value;
+  const d = document.getElementById("dialect").value;
+  const kw = document.getElementById("kw").value || "桐花、承蒙你";
+  let html = <strong>【客語漢字與拼音對照歌詞】</strong><br><br> + songs[t].map(l => `<div class="py">${d === "sixian" ? l.s : l.hl}</div><div class="hk">${l.h}</div><div class="zh">（${l.z}）</div>`).join("");
+  html += `<div class="prompt-box">【AI 音樂生成 Prompt】\nStyle: Hakka Pop, ${g}\nStructure: ${st}\nKeywords: ${kw}</div>`;
+  document.getElementById("out").innerHTML = html;
+}
+function ex() {
+  document.getElementById("theme").value = "tung";
+  document.getElementById("kw").value = "桐花、承蒙你";
+  gen();
+}
+function cp() {
+  navigator.clipboard.writeText(document.getElementById("out").innerText);
+  alert("已複製歌詞與 AI Prompt！");
+}
+render();
+</script>
+</body>
+</html>
